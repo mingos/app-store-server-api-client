@@ -33,7 +33,7 @@ module AppStoreServerApi
 
       def initialize(tries: 3, base_interval: 0.5, multiplier: 1.5, max_elapsed_time: 900, max_interval: 60)
         @tries = tries
-        @base_interval =base_interval
+        @base_interval = base_interval
         @multiplier = multiplier
         @max_elapsed_time = max_elapsed_time
         @max_interval = max_interval
@@ -97,7 +97,7 @@ module AppStoreServerApi
       # @return [Faraday::Response]
       def request_with_retry(url:, method: :get, params: {}, headers: {}, retriable_options: RetriableOptions.new)
         Retriable.retriable tries: retriable_options.tries,
-          base_interval: retriable_options.max_interval,
+          base_interval: retriable_options.base_interval,
           max_interval: retriable_options.max_interval,
           multiplier: retriable_options.multiplier,
           max_elapsed_time: retriable_options.max_elapsed_time,

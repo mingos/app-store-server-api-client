@@ -13,6 +13,9 @@ module AppStoreServerApi
     PAYLOAD_AUD = 'appstoreconnect-v1'
     TOKEN_TYPE = 'JWT'
     ENCODE_ALGORITHM = 'ES256'
+    # Apple rejects tokens that expire more than 60 minutes ahead of its own clock. A token of exactly
+    # 60 minutes is randomly rejected with 401 because of small clock differences, so stay well below.
+    DEFAULT_TOKEN_EXPIRED_IN = 1200
     ENVIRONMENTS = [:production, :sandbox].freeze
     API_BASE_URLS = {
       :production => 'https://api.storekit.itunes.apple.com',
@@ -96,9 +99,9 @@ module AppStoreServerApi
 
     # generate bearer token
     # @param [Time] issued_at issued at
-    # @param [Integer] expired_in expired in seconds (max 3600)
+    # @param [Integer] expired_in expired in seconds (max 3600, but values close to it may be rejected by Apple)
     # @return [String] bearer token
-    def generate_bearer_token(issued_at: Time.now, expired_in: 3600)
+    def generate_bearer_token(issued_at: Time.now, expired_in: DEFAULT_TOKEN_EXPIRED_IN)
       # expirations longer than 60 minutes will be rejected
       if expired_in > 3600
         raise ArgumentError, 'expired_in must be less than or equal to 3600'

@@ -18,14 +18,14 @@ Gem::Specification.new do |spec|
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = spec.homepage
-  spec.metadata["changelog_uri"] = [spec.homepage, "CHANGELOG.md"].join("/")
+  spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
   spec.files = Dir.chdir(__dir__) do
     `git ls-files -z`.split("\x0").reject do |f|
       (File.expand_path(f) == __FILE__) ||
-        f.start_with?(*%w[bin/ test/ spec/ features/ .git appveyor Gemfile])
+        f.start_with?(*%w[bin/ test/ spec/ features/ .git appveyor Gemfile Dockerfile compose.yml .dockerignore .env])
     end
   end
   spec.bindir = "exe"
@@ -34,9 +34,9 @@ Gem::Specification.new do |spec|
 
   # Uncomment to register a new dependency of your gem
   # spec.add_dependency "example-gem", "~> 1.0"
-  spec.add_dependency "jwt", "~> 2.8"
+  spec.add_dependency "jwt", ">= 2.8", "< 4"
   spec.add_dependency "faraday", "~> 2.12"
-  spec.add_dependency "retriable", "~> 3.1"
+  spec.add_dependency "retriable", ">= 3.1", "< 6"
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://bundler.io/guides/creating_gem.html

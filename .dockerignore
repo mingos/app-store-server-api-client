@@ -1,0 +1,2 @@
+# The source is mounted by compose.yml, so nothing is sent to the build context
+*

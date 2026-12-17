@@ -13,3 +13,6 @@
 /.idea
 /.ruby-version
 /vendor/bundle
+
+# credentials for specs
+/.env

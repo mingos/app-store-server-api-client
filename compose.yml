@@ -1,0 +1,21 @@
+services:
+  gem:
+    build:
+      context: .
+      args:
+        - USERNAME=${USERNAME:-devuser}
+        - USER_ID=${USER_ID:-1000}
+        - GROUP_ID=${GROUP_ID:-1000}
+    image: app-store-server-api-client:dev
+    tty: true
+    stdin_open: true
+    # Optional credentials for the specs that call the real API (see .env.example)
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle # keeps installed gems when the container is recreated
+
+volumes:
+  bundle:

@@ -89,13 +89,13 @@ RSpec.describe AppStoreServerApi do
       end
 
       # When querying the sandbox transaction ID in production,
-      # an unauthorized error occurs.
+      # a not found error occurs.
       context 'request to production with sandbox transaction id' do
 
-        it 'get unauthorized error' do
+        it 'get not found error' do
           expect {
             production_client.get_transaction_info(transaction_id)
-          }.to raise_error(AppStoreServerApi::Error::UnauthorizedError)
+          }.to raise_error(AppStoreServerApi::Error::TransactionIdNotFoundError)
         end
 
       end

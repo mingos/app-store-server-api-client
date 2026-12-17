@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+require 'json'
+
 module AppStoreServerApi
 
   class Error < StandardError
@@ -29,8 +31,6 @@ module AppStoreServerApi
     # The JSON Web Token (JWT) in the authorization header is invalid.
     # For more information, see Generating JSON Web Tokens for API requests.
     # @see https://developer.apple.com/documentation/appstoreserverapi/generating-json-web-tokens-for-api-requests
-    # other:
-    #  - wrong environment (sandbox/production)
     class UnauthorizedError < Error
       def initialize(code: 4010000, message: 'unauthorized error', response:)
         super(code: code, message: message, response: response)
@@ -90,10 +90,14 @@ module AppStoreServerApi
       when 500
         raise Error::ServerError.new(response: response)
       else
-        data = JSON.parse(response.body)
+        data = begin
+          JSON.parse(response.body)
+        rescue JSON::ParserError, TypeError
+          nil
+        end
 
         # error object must be {errorCode: Integer, errorMessage: String}
-        unless data.has_key?('errorCode') && data.has_key?('errorMessage')
+        unless data.is_a?(Hash) && data.has_key?('errorCode') && data.has_key?('errorMessage')
           raise Error::InvalidResponseError.new(message: 'response body is invalid', response: response)
         end
 
